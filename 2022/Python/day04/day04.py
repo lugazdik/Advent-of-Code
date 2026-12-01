@@ -3,12 +3,14 @@
 
 def read_file(path):
     result = []
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         for line in file.readlines():
-            intervals = line.strip().split(',')
-            first = intervals[0].split('-')
-            second = intervals[1].split('-')
-            result.append([[int(first[0]), int(first[1])], [int(second[0]), int(second[1])]])
+            intervals = line.strip().split(",")
+            first = intervals[0].split("-")
+            second = intervals[1].split("-")
+            result.append(
+                [[int(first[0]), int(first[1])], [int(second[0]), int(second[1])]]
+            )
         return result
 
 
@@ -36,6 +38,6 @@ def task02(parsed_input):
     return count_overlaps
 
 
-prepared_file = read_file('day04.txt')
-print('Task1: ' + str(task01(prepared_file)))
-print('Task2: ' + str(task02(prepared_file)))
+prepared_file = read_file("day04.txt")
+print("Task1: " + str(task01(prepared_file)))
+print("Task2: " + str(task02(prepared_file)))

@@ -3,10 +3,10 @@
 
 def read_file(path):
     result = []
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         elf_calories = []
         for line in file.readlines():
-            if line == '\n':
+            if line == "\n":
                 result.append(elf_calories)
                 elf_calories = []
                 continue
@@ -32,6 +32,6 @@ def task02(parsed_input):
     return sums_of_calories[0] + sums_of_calories[1] + sums_of_calories[2]
 
 
-prepared_file = read_file('day01.txt')
+prepared_file = read_file("day01.txt")
 print(task01(prepared_file))
 print(task02(prepared_file))

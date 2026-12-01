@@ -3,10 +3,10 @@ from functools import cmp_to_key
 
 
 def read_file(path):
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         pairs = []
-        for pair in file.read().split('\n\n'):
-            pairs.append(list(map(eval, (pair.split('\n')))))
+        for pair in file.read().split("\n\n"):
+            pairs.append(list(map(eval, (pair.split("\n")))))
         return pairs
 
 
@@ -47,6 +47,6 @@ def task02(parsed_file):
     return (all_packets.index(two_array) + 1) * (all_packets.index(six_array) + 1)
 
 
-prepared_file = read_file('day13.txt')
-print(f'Task01: {task01(prepared_file)}')
-print(f'Task02: {task02(prepared_file)}')
+prepared_file = read_file("day13.txt")
+print(f"Task01: {task01(prepared_file)}")
+print(f"Task02: {task02(prepared_file)}")

@@ -1,6 +1,6 @@
 def first_task(file, first, second):
-    with open(file, 'r') as f:
-        ops = [int(s) for s in f.read().split(',')]
+    with open(file, "r") as f:
+        ops = [int(s) for s in f.read().split(",")]
         ops[1] = first
         ops[2] = second
         pos = 0
@@ -15,7 +15,7 @@ def first_task(file, first, second):
             pos += 4
         return ops[0]
 
-        
+
 def second_task(file):
     for i in range(0, 100):
         for j in range(0, 100):
@@ -24,4 +24,4 @@ def second_task(file):
 
 
 # print(first_task('day02.txt', 12, 2))
-print(second_task('day02.txt'))
+print(second_task("day02.txt"))

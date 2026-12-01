@@ -1,10 +1,10 @@
-
 from collections import Counter
 import heapq
 
 with open("day01.txt") as file:
     counter = Counter(map(int, file))
     print(counter)
+
 
 def part1(counter, top_x=3):
     top = heapq.nlargest(top_x, counter.items(), key=lambda x: x[1])
@@ -21,8 +21,6 @@ def product(values):
     for value in values:
         result *= value
     return result
-
-
 
 
 print(part1(counter))

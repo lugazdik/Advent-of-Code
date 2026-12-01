@@ -1,8 +1,8 @@
 def first_task(file):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         wires = []
         for line in f:
-            wires.append(line.rstrip().split(','))
+            wires.append(line.rstrip().split(","))
         wireOne = wires[0]
         wireTwo = wires[1]
         wireOnePoints = parse_instructions(wireOne)
@@ -13,8 +13,8 @@ def first_task(file):
             if inter[2] < minSteps:
                 minSteps = inter[2]
         return minSteps
-            
-               
+
+
 def parse_instructions(instructions):
     result = []
     x = 0
@@ -24,13 +24,13 @@ def parse_instructions(instructions):
         count = int(inst[1:])
         while count > 0:
             steps += 1
-            if inst[0] == 'U':
+            if inst[0] == "U":
                 y += 1
-            elif inst[0] == 'D':
+            elif inst[0] == "D":
                 y -= 1
-            elif inst[0] == 'L':
+            elif inst[0] == "L":
                 x -= 1
-            elif inst[0] == 'R':
+            elif inst[0] == "R":
                 x += 1
             result.append((x, y, steps))
             count -= 1
@@ -45,11 +45,11 @@ def find_intersections(first, second):
                 continue
             if i[1] != j[1]:
                 continue
-            print(i, j, i[2]+j[2])
+            print(i, j, i[2] + j[2])
             result.append(i)
             break
     return result
 
 
 # WORKS BUT TAKES TOO LONG!!!(SEVERAL MINUTES)
-print(first_task('day03.txt'))
+print(first_task("day03.txt"))

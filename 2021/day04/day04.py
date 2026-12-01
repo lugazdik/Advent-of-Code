@@ -1,15 +1,16 @@
 # link to source problem: https://adventofcode.com/2021/day/4
 
+
 def read_file(file, matrix_dim):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         lines = f.readlines()
-        draw = lines[0].split(',')
+        draw = lines[0].split(",")
         lines.pop(0)
         matrices = []
         matrix = []
         index = 0
         for line in lines:
-            if line == '\n':
+            if line == "\n":
                 continue
             matrix.append(list(map(list, zip(line.split(), [False] * matrix_dim))))
             index += 1
@@ -25,7 +26,9 @@ def find_number(matrix, number):
         for column_number in range(len(matrix)):
             if matrix[row_number][column_number][0] == number:
                 matrix[row_number][column_number][1] = True
-                return check_row(matrix, row_number) or check_column(matrix, column_number)
+                return check_row(matrix, row_number) or check_column(
+                    matrix, column_number
+                )
     return False
 
 
@@ -71,6 +74,6 @@ def task2(draw, matrices):
             matrices.remove(m)
 
 
-inp, mat = read_file('day04.txt', 5)
+inp, mat = read_file("day04.txt", 5)
 print(task1(inp, mat))
 print(task2(inp, mat))

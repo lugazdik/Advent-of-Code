@@ -1,15 +1,18 @@
 # link to source problem: https://adventofcode.com/2022/day/5
 
+
 def read_file(path):
     crates = [[], [], [], [], [], [], [], [], []]
     instructions = []
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         for line in file.read().splitlines():
-            if line.startswith(' 1') or line == '':
+            if line.startswith(" 1") or line == "":
                 continue
-            elif line.startswith('move'):
-                line_split = line.strip().split(' ')
-                instructions.append([int(line_split[1]), int(line_split[3]), int(line_split[5])])
+            elif line.startswith("move"):
+                line_split = line.strip().split(" ")
+                instructions.append(
+                    [int(line_split[1]), int(line_split[3]), int(line_split[5])]
+                )
             else:
                 column = 0
                 for i in range(1, len(line), 4):
@@ -22,7 +25,7 @@ def read_file(path):
 
 
 def find_top_crates(grid):
-    result = ''
+    result = ""
     for col in grid:
         if col:
             result += col[-1]
@@ -30,7 +33,7 @@ def find_top_crates(grid):
 
 
 def task01():
-    grid, instructions = read_file('day05.txt')
+    grid, instructions = read_file("day05.txt")
     for instr in instructions:
         for i in range(instr[0]):
             item = grid[instr[1] - 1].pop()
@@ -39,13 +42,13 @@ def task01():
 
 
 def task02():
-    grid, instructions = read_file('day05.txt')
+    grid, instructions = read_file("day05.txt")
     for ins in instructions:
-        take = grid[ins[1]-1][-ins[0]:]
-        grid[ins[1]-1] = grid[ins[1]-1][:-ins[0]]
-        grid[ins[2]-1] += take
+        take = grid[ins[1] - 1][-ins[0] :]
+        grid[ins[1] - 1] = grid[ins[1] - 1][: -ins[0]]
+        grid[ins[2] - 1] += take
     return find_top_crates(grid)
 
 
-print('Task1: ' + str(task01()))
-print('Task2: ' + str(task02()))
+print("Task1: " + str(task01()))
+print("Task2: " + str(task02()))

@@ -3,7 +3,7 @@
 
 def read_file(path):
     result = []
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         pass
     return result
 
@@ -15,6 +15,7 @@ def task01(parsed_input):
 def task02(parsed_input):
     pass
 
-prepared_file = read_file('day06.txt')
+
+prepared_file = read_file("day06.txt")
 print(task01(prepared_file))
 print(task02(prepared_file))

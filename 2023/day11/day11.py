@@ -33,11 +33,13 @@ def compute_distances_with_expansion(
     distances = 0
     for i, galaxy in enumerate(galaxies):
         for j in range(i + 1, len(galaxies)):
-            smaller_x, bigger_x = min(galaxy[0], galaxies[j][0]), max(
-                galaxy[0], galaxies[j][0]
+            smaller_x, bigger_x = (
+                min(galaxy[0], galaxies[j][0]),
+                max(galaxy[0], galaxies[j][0]),
             )
-            smaller_y, bigger_y = min(galaxy[1], galaxies[j][1]), max(
-                galaxy[1], galaxies[j][1]
+            smaller_y, bigger_y = (
+                min(galaxy[1], galaxies[j][1]),
+                max(galaxy[1], galaxies[j][1]),
             )
             y_diff = bigger_y - smaller_y
             for column in empty_columns:

@@ -1,6 +1,7 @@
 with open("day03.txt", "r") as file:
     lines = [line.strip() for line in file.readlines()]
 
+
 def part1(lines):
     joltages = []
     for line in lines:
@@ -17,6 +18,7 @@ def part1(lines):
         joltages.append(str(first_digit) + str(second_digit))
     return sum([int(joltage) for joltage in joltages])
 
+
 def part2(lines, joltage_length=12):
     joltages = []
     for line in lines:
@@ -25,14 +27,14 @@ def part2(lines, joltage_length=12):
         last_jolt_index = 0
         for jolt_index in range(joltage_length):
             rest_index = joltage_length - jolt_index
-            rest_digits = digits[last_jolt_index: len(digits) - rest_index + 1]
+            rest_digits = digits[last_jolt_index : len(digits) - rest_index + 1]
             max_joltage = max(rest_digits)
             max_joltage_index = rest_digits.index(max_joltage)
             current_joltage[jolt_index] = max_joltage
             last_jolt_index += max_joltage_index + 1
-        joltages.append(''.join([str(joltage) for joltage in current_joltage]))
+        joltages.append("".join([str(joltage) for joltage in current_joltage]))
     return sum([int(joltage) for joltage in joltages])
+
 
 # print(part1(lines))
 print(part2(lines))
-            

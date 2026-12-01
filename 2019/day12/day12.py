@@ -12,19 +12,19 @@ def first_task(file, steps):
 def join_positions(positions):
     res = []
     for position in positions:
-        res.append(','.join(str(x) for x in position))
-    return ','.join(res)
+        res.append(",".join(str(x) for x in position))
+    return ",".join(res)
 
 
 def parse_input(file):
     result = []
-    with open(file,'r') as f:
+    with open(file, "r") as f:
         for line in f:
-            x = re.findall('-?\d+', line)
+            x = re.findall("-?\d+", line)
             result.append(x)
         res = []
         for array in result:
-            res.append(list(map(int,array)))
+            res.append(list(map(int, array)))
         return res
 
 
@@ -45,8 +45,8 @@ def find_planet_velocities(cur_planet, positions, velocities, vel_index):
                 velocities[vel_index][index] += 1
             elif cur_planet[index] > planet[index]:
                 velocities[vel_index][index] -= 1
-    
-        
+
+
 def update_positions(positions, velocities):
     for position, velocity in zip(positions, velocities):
         for i in range(len(position)):
@@ -64,6 +64,7 @@ def calculate_energy(positions, velocities):
             kin_energy += abs(val)
         result += pos_energy * kin_energy
     return result
+
 
 # TASK ONE DONE, TASK TWO HARD, HINT IS TO FIND EACH ORBITS PERIOD AND CALCULATE LCM
 # print(first_task('day12.txt', 1000))

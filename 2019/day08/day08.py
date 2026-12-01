@@ -1,5 +1,5 @@
 def first_task(file, width, height):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         string = f.read()
         layers = [[] for i in range(len(string) // (width * height))]
         parse_input(layers, string, width * height)
@@ -10,7 +10,7 @@ def first_task(file, width, height):
 
 
 def second_task(file, width, height):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         string = f.read()
         layers = [[] for i in range(len(string) // (width * height))]
         parse_input(layers, string, width * height)
@@ -51,14 +51,14 @@ def parse_input(layers, string, size):
 
 def print_result(result, width, height):
     for j in range(height):
-        line = ''
+        line = ""
         for i in range(width):
             if result[j * width + i] == 0:
-                line += ' '
+                line += " "
             elif result[j * width + i] == 1:
-                line += '#'
+                line += "#"
         print(line)
 
 
-print(first_task('day08.txt', 25, 6))
-second_task('day08.txt', 25, 6)
+print(first_task("day08.txt", 25, 6))
+second_task("day08.txt", 25, 6)

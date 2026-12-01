@@ -1,14 +1,15 @@
 # link to source problem: https://adventofcode.com/2022/day/14
 # could use some refactor
 
+
 def read_file(path):
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         rock_coords = []
         for line in file.readlines():
-            split_line = line.strip().split(' -> ')
+            split_line = line.strip().split(" -> ")
             rocks = []
             for item in split_line:
-                rocks.append(tuple(map(int, item.split(','))))
+                rocks.append(tuple(map(int, item.split(","))))
             rock_coords.append(rocks)
         return rock_coords
 
@@ -23,11 +24,11 @@ def setup_cave(parsed_file):
                 max_y = coord[1]
             if previous_coord:
                 if previous_coord[0] == coord[0]:
-                    index_change = - 1 if coord[1] > previous_coord[1] else 1
+                    index_change = -1 if coord[1] > previous_coord[1] else 1
                     for y in range(coord[1], previous_coord[1], index_change):
                         cave.add((coord[0], y))
                 else:
-                    index_change = - 1 if coord[0] > previous_coord[0] else 1
+                    index_change = -1 if coord[0] > previous_coord[0] else 1
                     for x in range(coord[0], previous_coord[0], index_change):
                         cave.add((x, coord[1]))
             else:
@@ -81,9 +82,9 @@ def task02(rocks, max_y):
     return sand
 
 
-prepared_file = read_file('day14.txt')
+prepared_file = read_file("day14.txt")
 my_cave, max_depth = setup_cave(prepared_file)
 task1_set = task01(my_cave, max_depth)
 task2_set = task02(my_cave, max_depth + 2)
-print(f'Task01: {len(task1_set)}')
-print(f'Task02: {len(task2_set)}')
+print(f"Task01: {len(task1_set)}")
+print(f"Task02: {len(task2_set)}")

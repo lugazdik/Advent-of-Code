@@ -1,8 +1,8 @@
 # link to source problem: https://adventofcode.com/2022/day/7
 
-class MyDirectory:
 
-    def __init__(self, name='', size=0, parent=None, contents=[]):
+class MyDirectory:
+    def __init__(self, name="", size=0, parent=None, contents=[]):
         self.name = name
         self.size = size
         self.parent = parent
@@ -22,22 +22,22 @@ class MyDirectory:
 
 def read_file(path):
     result = []
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         for line in file.readlines():
-            result.append(line.strip().split(' '))
+            result.append(line.strip().split(" "))
     return result
 
 
 def build_tree(instructions):
-    root = MyDirectory('/')
+    root = MyDirectory("/")
     current_dir = root
     for entry in instructions:
-        if entry[0] == '$':
-            if entry[1] == 'cd':
-                if entry[2] == '/':
+        if entry[0] == "$":
+            if entry[1] == "cd":
+                if entry[2] == "/":
                     # go to root
                     current_dir = root
-                elif entry[2] == '..':
+                elif entry[2] == "..":
                     # go to parent
                     current_dir = current_dir.parent
                     current_dir.update_size()
@@ -46,10 +46,10 @@ def build_tree(instructions):
                     for item in current_dir.contents:
                         if item.name == entry[2]:
                             current_dir = item
-            elif entry[1] == 'ls':
+            elif entry[1] == "ls":
                 # list dirs, maybe empty?
                 pass
-        elif entry[0] == 'dir':
+        elif entry[0] == "dir":
             # directory, entry[1] = name
             dir_already_exist = False
             for item in current_dir.contents:
@@ -75,7 +75,7 @@ def build_tree(instructions):
 def print_tree(node, start_string):
     print(start_string, node.name, node.size, len(node.contents))
     for item in node.contents:
-        print_tree(item, '  ' + start_string)
+        print_tree(item, "  " + start_string)
 
 
 def find_dirs_bellow_limit(node, size_limit):
@@ -100,9 +100,9 @@ def find_dir_to_delete(node, required_size):
     return smallest_size
 
 
-prepared_file = read_file('day07.txt')
+prepared_file = read_file("day07.txt")
 dir_root = build_tree(prepared_file)
 dir_root.update_size()
 # print_tree(dir_root, '-')
-print(f'Task01: {find_dirs_bellow_limit(dir_root, 100000)}')
-print(f'Task02: {find_dir_to_delete(dir_root, (dir_root.size + 30000000) - 70000000)}')
+print(f"Task01: {find_dirs_bellow_limit(dir_root, 100000)}")
+print(f"Task02: {find_dir_to_delete(dir_root, (dir_root.size + 30000000) - 70000000)}")

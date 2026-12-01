@@ -1,10 +1,9 @@
-
 def task1(file):
-    with open(file, 'r') as f:
-        groups = f.read().split('\n\n')
+    with open(file, "r") as f:
+        groups = f.read().split("\n\n")
         res = 0
         for group in groups:
-            split_group = group.split('\n')
+            split_group = group.split("\n")
             values = set()
             for g in split_group:
                 for letter in g:
@@ -14,11 +13,11 @@ def task1(file):
 
 
 def task2(file):
-    with open(file, 'r') as f:
-        groups = f.read().split('\n\n')
+    with open(file, "r") as f:
+        groups = f.read().split("\n\n")
         res = 0
         for group in groups:
-            split_group = group.split('\n')
+            split_group = group.split("\n")
             group_values = set()
             first = True
             for g in split_group:

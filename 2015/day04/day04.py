@@ -3,7 +3,7 @@ import hashlib
 
 
 def read_file(path):
-    with open(path, 'r') as file:
+    with open(path, "r") as file:
         return file.read()
 
 
@@ -12,7 +12,7 @@ def task01(parsed_input):
     while True:
         combined_input = parsed_input + str(number)
         result = hashlib.md5(combined_input.encode())
-        if str(result.hexdigest()).startswith('00000'):
+        if str(result.hexdigest()).startswith("00000"):
             return number
         number += 1
 
@@ -22,11 +22,11 @@ def task02(parsed_input):
     while True:
         combined_input = parsed_input + str(number)
         result = hashlib.md5(combined_input.encode())
-        if str(result.hexdigest()).startswith('000000'):
+        if str(result.hexdigest()).startswith("000000"):
             return number
         number += 1
 
 
-prepared_file = read_file('day04.txt')
+prepared_file = read_file("day04.txt")
 print(task01(prepared_file))
 print(task02(prepared_file))

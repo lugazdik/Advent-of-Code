@@ -1,8 +1,9 @@
 # link to source problem: https://adventofcode.com/2021/day/6
 
+
 def read_file(file):
-    with open(file, 'r') as f:
-        return list(map(int, f.readline().split(',')))
+    with open(file, "r") as f:
+        return list(map(int, f.readline().split(",")))
 
 
 def task_naive_impl(file_input, days):
@@ -28,6 +29,6 @@ def task_smart_impl(file_input, days):
     return sum(fishes)
 
 
-res = read_file('day06.txt')
+res = read_file("day06.txt")
 # print(task_naive_impl(res, 80))
 print(task_smart_impl(res, 256))

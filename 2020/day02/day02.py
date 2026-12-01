@@ -1,10 +1,9 @@
-
 def task1(file):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         lines = []
         for line in f:
-            a, b, c = line.split(' ')
-            minimum, maximum = a.split('-')
+            a, b, c = line.split(" ")
+            minimum, maximum = a.split("-")
             lines.append((int(minimum), int(maximum), b[0], c.strip()))
         result = 0
         for current in lines:
@@ -18,11 +17,11 @@ def task1(file):
 
 
 def task2(file):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         lines = []
         for line in f:
-            a, b, c = line.split(' ')
-            first, second = a.split('-')
+            a, b, c = line.split(" ")
+            first, second = a.split("-")
             lines.append((int(first), int(second), b[0], c.strip()))
         result = 0
         for current in lines:
@@ -39,4 +38,4 @@ def task2(file):
         return result
 
 
-print(task2('day02.txt'))
+print(task2("day02.txt"))

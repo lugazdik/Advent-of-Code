@@ -1,14 +1,15 @@
 # link to source problem: https://adventofcode.com/2021/day/5
 
+
 def read_file(file):
-    with open(file, 'r') as f:
+    with open(file, "r") as f:
         instructions = []
         largest_number = 0
         for line in f:
-            one_instruction = line.strip().split(' -> ')
+            one_instruction = line.strip().split(" -> ")
             instruction = []
             for item in one_instruction:
-                parsed_numbers = list(map(int, item.split(',')))
+                parsed_numbers = list(map(int, item.split(",")))
                 for num in parsed_numbers:
                     if num > largest_number:
                         largest_number = num
@@ -82,6 +83,6 @@ def find_answer(instructions, dimension, is_task2):
     print(calculate_intersections(area))
 
 
-ins, n = read_file('day05.txt')
+ins, n = read_file("day05.txt")
 find_answer(ins, n + 1, False)
 find_answer(ins, n + 1, True)
